@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Aurore Floral Studio | Nghệ Thuật Hoa Tươi & Cảm Xúc</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond cho tiêu đề nghệ thuật & Plus Jakarta Sans cho nội dung hiện đại -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE7D8',
+                        },
+                        blush: {
+                            100: '#FCEEEE',
+                            200: '#F7DCDC',
+                            300: '#EBC2C2',
+                            500: '#D48C8C',
+                            600: '#B86B6B',
+                        },
+                        sage: {
+                            100: '#EEF2EE',
+                            200: '#DCE5DC',
+                            500: '#7C947C',
+                            700: '#4F664F',
+                            900: '#2D3B2D',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-sage-900 font-sans antialiased selection:bg-blush-200 selection:text-sage-900 overflow-x-hidden">
+
+    <!-- Thanh Thông Báo Toast (Thay thế cho alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-cream-50/85 backdrop-blur-md border-b border-sage-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-sage-700 text-cream-50 flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+                        <i data-lucide="flower-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-wide text-sage-900 block leading-none">L'Aurore</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-sage-500 font-medium">Floral Studio</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-sage-700 hover:text-blush-600 transition-colors">Trang chủ</a>
+                    <a href="#collection" class="text-sm font-medium text-sage-700 hover:text-blush-600 transition-colors">Bộ sưu tập hoa</a>
+                    <a href="#meanings" class="text-sm font-medium text-sage-700 hover:text-blush-600 transition-colors">Ý nghĩa loài hoa</a>
+                    <a href="#care-guide" class="text-sm font-medium text-sage-700 hover:text-blush-600 transition-colors">Cẩm nang chăm sóc</a>
+                    <a href="#contact" class="text-sm font-medium text-sage-700 hover:text-blush-600 transition-colors">Đặt hoa / Liên hệ</a>
+                </nav>
+
+                <!-- Nút Giỏ hàng & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="relative p-2.5 rounded-full bg-sage-100 hover:bg-blush-100 text-sage-900 transition-colors" aria-label="Mở giỏ hàng">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-blush-600 text-white text-xs font-semibold flex items-center justify-center transition-transform scale-100">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full bg-sage-100 text-sage-900" aria-label="Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-sage-200 px-6 py-4 space-y-3 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-sage-800 hover:text-blush-600">Trang chủ</a>
+            <a href="#collection" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-sage-800 hover:text-blush-600">Bộ sưu tập hoa</a>
+            <a href="#meanings" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-sage-800 hover:text-blush-600">Ý nghĩa các loài hoa</a>
+            <a href="#care-guide" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-sage-800 hover:text-blush-600">Cẩm nang chăm sóc</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-sage-800 hover:text-blush-600">Đặt hoa / Liên hệ</a>
+        </div>
+    </header>
+
+    <!-- Phần Hero Banner -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Họa tiết nền mờ -->
+        <div class="absolute top-20 left-0 w-72 h-72 bg-blush-200/40 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-0 w-96 h-96 bg-sage-200/50 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Nội dung chữ bên trái -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100 text-blush-600 text-xs font-semibold tracking-wider uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Nghệ thuật cắm hoa thủ công</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sage-900 leading-[1.15]">
+                        Gửi Trọn Yêu Thương Qua Từng <span class="italic text-blush-600 font-normal">Cánh Hoa Tươi</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-sage-700 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Mỗi đóa hoa tại L'Aurore đều mang một câu chuyện riêng, được tuyển chọn tỉ mỉ từ những nông trại Đà Lạt và vườn hoa nhập khẩu, kết tinh thành món quà tinh tế chạm đến trái tim người nhận.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sage-700 hover:bg-sage-900 text-cream-50 font-medium transition-all duration-300 shadow-md hover:shadow-xl flex items-center justify-center gap-2">
+                            <span>Khám phá bộ sưu tập</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#meanings" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream-100 hover:bg-blush-100 text-sage-900 border border-sage-200 font-medium transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Tra cứu ý nghĩa hoa</span>
+                        </a>
+                    </div>
+                    <!-- Chỉ số uy tín -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sage-200/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">100%</p>
+                            <p class="text-xs text-sage-500 mt-0.5">Hoa tươi trong ngày</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">2 Giờ</p>
+                            <p class="text-xs text-sage-500 mt-0.5">Giao hỏa tốc nội thành</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">4.9★</p>
+                            <p class="text-xs text-sage-500 mt-0.5">Hơn 3,500+ đánh giá</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hình ảnh nghệ thuật bên phải -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white aspect-[4/5] max-w-md mx-auto">
+                        <img 
+                            src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80" 
+                            alt="Bó hoa nghệ thuật pastel tại L'Aurore Floral Studio"
+                            onerror="this.src='https://placehold.co/800x1000/F7DCDC/4F664F?text=L%27Aurore+Floral+Studio'"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                    </div>
+                    <!-- Thẻ nổi trang trí -->
+                    <div class="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-sage-100 absolute bottom-8 -left-4 lg:-left-8 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="heart" class="w-6 h-6 fill-current"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-base text-sage-900">Thiết kế độc bản</p>
+                            <p class="text-xs text-sage-600">Tặng kèm thiệp viết tay nghệ thuật cho mọi đơn hàng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần Bộ Sưu Tập Hoa (Flower Gallery & Filter) -->
+    <section id="collection" class="py-20 bg-cream-100/70 border-y border-sage-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Tiêu đề phần -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blush-600">Tuyển Tập Nghệ Thuật</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sage-900 mt-2">Bộ Sưu Tập Hoa Theo Chủ Đề</h2>
+                <p class="text-sage-700 mt-3 text-sm sm:text-base">Lựa chọn thiết kế hoa phù hợp với từng cung bậc cảm xúc và dịp đặc biệt của bạn.</p>
+            </div>
+
+            <!-- Bộ lọc (Tabs) -->
+            <div class="space-y-4 mb-10">
+                <!-- Lọc theo Dịp tặng -->
+                <div class="flex flex-wrap items-center justify-center gap-2" id="occasion-filters">
+                    <button data-occasion="all" class="occasion-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-sage-700 text-cream-50 shadow-sm">
+                        Tất cả dịp tặng
+                    </button>
+                    <button data-occasion="Tình yêu" class="occasion-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-sage-700 hover:bg-blush-100 border border-sage-200">
+                        💕 Tình yêu
+                    </button>
+                    <button data-occasion="Sinh nhật" class="occasion-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-sage-700 hover:bg-blush-100 border border-sage-200">
+                        🎂 Sinh nhật
+                    </button>
+                    <button data-occasion="Khai trương" class="occasion-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-sage-700 hover:bg-blush-100 border border-sage-200">
+                        🎊 Khai trương
+                    </button>
+                    <button data-occasion="Trang trí" class="occasion-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-sage-700 hover:bg-blush-100 border border-sage-200">
+                        🏡 Trang trí không gian
+                    </button>
+                </div>
+
+                <!-- Lọc nhanh theo Loài hoa chính -->
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs" id="species-filters">
+                    <span class="text-sage-500 mr-1">Loài hoa:</span>
+                    <button data-species="all" class="species-btn px-3 py-1 rounded-full bg-blush-200/70 text-sage-900 font-semibold">Tất cả</button>
+                    <button data-species="Hoa Hồng" class="species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70">Hoa Hồng</button>
+                    <button data-species="Hoa Hướng Dương" class="species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70">Hoa Hướng Dương</button>
+                    <button data-species="Hoa Lan Hồ Điệp" class="species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70">Lan Hồ Điệp</button>
+                    <button data-species="Hoa Tulip" class="species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70">Hoa Tulip</button>
+                    <button data-species="Hoa Cẩm Tú Cầu" class="species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70">Cẩm Tú Cầu</button>
+                    <button data-species="Hoa Sen" class="species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70">Hoa Sen</button>
+                </div>
+            </div>
+
+            <!-- Lưới hiển thị sản phẩm hoa -->
+            <div id="flower-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Các thẻ hoa sẽ được render tự động bằng JavaScript -->
+            </div>
+
+            <!-- Thông báo khi không tìm thấy kết quả lọc -->
+            <div id="empty-filter-msg" class="hidden text-center py-12 bg-white rounded-3xl border border-sage-200 max-w-md mx-auto">
+                <i data-lucide="flower" class="w-10 h-10 text-blush-500 mx-auto mb-3"></i>
+                <p class="font-serif text-xl font-bold text-sage-900">Chưa có mẫu hoa phù hợp bộ lọc</p>
+                <p class="text-sm text-sage-600 mt-1 mb-4">Bạn hãy thử chọn kết hợp dịp tặng và loài hoa khác nhé.</p>
+                <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-sage-700 text-white text-sm font-medium">Xem tất cả mẫu hoa</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần Tra Cứu Ý Nghĩa Các Loài Hoa -->
+    <section id="meanings" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blush-600">Ngôn Ngữ Của Tự Nhiên</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sage-900 mt-2">Từ Điển Ý Nghĩa Loài Hoa</h2>
+                </div>
+                <!-- Thanh tìm kiếm nhanh ý nghĩa hoa -->
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-sage-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="meaning-search" 
+                        oninput="filterMeanings(this.value)"
+                        placeholder="Tìm tên hoa hoặc thông điệp..." 
+                        class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-sage-200 text-sm focus:outline-none focus:border-blush-500 shadow-sm"
+                    >
+                </div>
+            </div>
+
+            <div id="meaning-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Danh sách ý nghĩa loài hoa render bởi JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần Cẩm Nang Chăm Sóc Hoa Tươi -->
+    <section id="care-guide" class="py-20 bg-sage-100/60 border-y border-sage-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sage-700">Bí Quyết Từ Nghệ Nhân</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sage-900 mt-2">Cẩm Nang Giữ Hoa Tươi Lâu</h2>
+                <p class="text-sage-700 mt-3 text-sm sm:text-base">Chỉ với vài bước chăm sóc nhẹ nhàng mỗi ngày, bình hoa của bạn sẽ giữ trọn sắc hương từ 7 đến 14 ngày.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Bước 1 -->
+                <div class="bg-white p-7 rounded-3xl border border-sage-200/70 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-blush-600 uppercase tracking-wider">Bước 01</span>
+                    <h3 class="font-serif text-2xl font-bold text-sage-900 mt-1 mb-2">Cắt vát gốc 45 độ</h3>
+                    <p class="text-sm text-sage-700 leading-relaxed">Dùng kéo sắc cắt vát cành hoa một góc 45° dưới vòi nước chảy để tăng diện tích hút nước và tránh bọt khí làm nghẽn mạch dẫn.</p>
+                </div>
+
+                <!-- Bước 2 -->
+                <div class="bg-white p-7 rounded-3xl border border-sage-200/70 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mb-5">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-sage-700 uppercase tracking-wider">Bước 02</span>
+                    <h3 class="font-serif text-2xl font-bold text-sage-900 mt-1 mb-2">Thay nước sạch mỗi ngày</h3>
+                    <p class="text-sm text-sage-700 leading-relaxed">Rửa sạch bình và thay nước mát mỗi sáng. Pha thêm gói dưỡng hoa đi kèm từ L'Aurore để ức chế vi khuẩn phát triển.</p>
+                </div>
+
+                <!-- Bước 3 -->
+                <div class="bg-white p-7 rounded-3xl border border-sage-200/70 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-blush-600 uppercase tracking-wider">Bước 03</span>
+                    <h3 class="font-serif text-2xl font-bold text-sage-900 mt-1 mb-2">Tỉa bỏ lá ngập nước</h3>
+                    <p class="text-sm text-sage-700 leading-relaxed">Tuốt sạch phần lá nằm dưới mực nước trong bình. Lá ngâm nước dễ bị úng, gây mùi khó chịu và làm hoa nhanh héo.</p>
+                </div>
+
+                <!-- Bước 4 -->
+                <div class="bg-white p-7 rounded-3xl border border-sage-200/70 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mb-5">
+                        <i data-lucide="sun" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-sage-700 uppercase tracking-wider">Bước 04</span>
+                    <h3 class="font-serif text-2xl font-bold text-sage-900 mt-1 mb-2">Tránh nắng gắt & gió trực tiếp</h3>
+                    <p class="text-sm text-sage-700 leading-relaxed">Đặt bình hoa ở nơi thoáng mát, tránh ánh nắng mặt trời chiếu trực tiếp, luồng gió điều hòa mạnh hoặc gần trái cây chín.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần Đặt Hoa Thiết Kế Riêng & Liên Hệ -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] border border-sage-200/80 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Thông tin Studio bên trái -->
+                <div class="lg:col-span-5 bg-sage-700 text-cream-50 p-8 sm:p-12 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-blush-200 font-semibold">L'Aurore Studio</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">Đặt Thiết Kế Hoa Theo Yêu Cầu</h2>
+                        <p class="text-cream-100/85 text-sm leading-relaxed mb-8">
+                            Bạn muốn tạo một bó hoa độc bản theo ngân sách, tông màu hoặc câu chuyện riêng? Hãy để nghệ nhân của chúng tôi lắng nghe và hiện thực hóa ý tưởng của bạn.
+                        </p>
+
+                        <div class="space-y-5 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-blush-300 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-white">Địa chỉ Studio</p>
+                                    <p class="text-cream-100/80">Số 28 Phố Nhà Chung, Quận Hoàn Kiếm, Hà Nội</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <i data-lucide="phone" class="w-5 h-5 text-blush-300 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-white">Hotline Tư Vấn Nhanh</p>
+                                    <p class="text-cream-100/80">0904 886 928 (Zalo / Call 7:30 - 21:30)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <i data-lucide="mail" class="w-5 h-5 text-blush-300 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-white">Email</p>
+                                    <p class="text-cream-100/80">hello@laurorefloral.vn</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-10 mt-10 border-t border-sage-500/40 flex items-center gap-4">
+                        <a href="#home" class="w-10 h-10 rounded-full bg-sage-600 hover:bg-blush-500 flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#home" class="w-10 h-10 rounded-full bg-sage-600 hover:bg-blush-500 flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <span class="text-xs text-cream-200/80">@laurore.floralstudio</span>
+                    </div>
+                </div>
+
+                <!-- Form Gửi Yêu Cầu Đặt Hoa -->
+                <div class="lg:col-span-7 p-8 sm:p-12">
+                    <form id="custom-order-form" onsubmit="handleCustomOrder(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-2">Họ và tên của bạn *</label>
+                                <input type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-2">Số điện thoại *</label>
+                                <input type="tel" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-2">Dịp tặng hoa</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                                    <option>Kỷ niệm / Tình yêu</option>
+                                    <option>Chúc mừng sinh nhật</option>
+                                    <option>Chúc mừng khai trương</option>
+                                    <option>Hoa cưới / Sự kiện</option>
+                                    <option>Trang trí nhà cửa</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-2">Ngân sách dự kiến</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                                    <option>500.000đ – 800.000đ</option>
+                                    <option>800.000đ – 1.500.000đ</option>
+                                    <option>1.500.000đ – 3.000.000đ</option>
+                                    <option>Trên 3.000.000đ (Thiết kế cao cấp)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-2">Lời nhắn trên thiệp & Ghi chú tông màu</label>
+                            <textarea rows="3" placeholder="Ví dụ: Mình muốn tông màu hồng pastel nhẹ nhàng, giao trước 10h sáng mai kèm lời chúc..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-blush-600 hover:bg-blush-500 text-white font-medium text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Gửi yêu cầu tư vấn thiết kế</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cream-100 border-t border-sage-200 py-10 text-center text-sm text-sage-600">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-serif text-xl font-bold text-sage-900 mb-1">L'Aurore Floral Studio</p>
+            <p>© 2026 L'Aurore Floral Studio. Lan tỏa vẻ đẹp tinh khôi của thiên nhiên trong từng khoảnh khắc.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Chi Tiết Sản Phẩm Hoa -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-sage-200 relative animate-fadeIn">
+            <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-blush-100 text-sage-900 flex items-center justify-center shadow-md transition-colors" aria-label="Đóng">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-content">
+                <!-- Nội dung chi tiết được chèn động bởi JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Ngăn Kéo Giỏ Hàng Tương Tác (Cart Drawer) -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-sage-900/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Giỏ Hàng -->
+        <div class="p-6 bg-white border-b border-sage-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-blush-600"></i>
+                <h3 class="font-serif text-2xl font-bold text-sage-900">Giỏ Hoa Của Bạn</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-sage-100 text-sage-700" aria-label="Đóng giỏ hàng">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Danh sách sản phẩm trong giỏ -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Render động bởi JS -->
+        </div>
+
+        <!-- Footer Giỏ Hàng & Form Đặt Hàng Nhanh -->
+        <div id="cart-footer" class="p-6 bg-white border-t border-sage-200 space-y-4">
+            <div class="flex items-center justify-between text-base">
+                <span class="text-sage-600 font-medium">Tổng thanh toán:</span>
+                <span id="cart-total-price" class="font-serif text-2xl font-bold text-blush-600">0₫</span>
+            </div>
+
+            <!-- Form thông tin nhận hàng nhanh -->
+            <form id="quick-checkout-form" onsubmit="submitCartOrder(event)" class="space-y-3 pt-2 border-t border-sage-100">
+                <input type="text" id="checkout-name" required placeholder="Tên người nhận hoa *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                <input type="tel" id="checkout-phone" required placeholder="Số điện thoại người nhận *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                <input type="text" id="checkout-address" required placeholder="Địa chỉ giao hoa chi tiết *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-700">
+                <button type="submit" id="checkout-btn" class="w-full py-3.5 rounded-full bg-sage-700 hover:bg-sage-900 disabled:bg-sage-300 text-white font-medium text-sm transition-colors shadow-md">
+                    Xác nhận đặt hoa ngay
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Dữ liệu & Logic JavaScript -->
+    <script>
+        // 1. Dữ liệu Bộ sưu tập hoa nghệ thuật
+        const flowersData = [
+            {
+                id: 1,
+                name: "Bản Giao Hưởng Hồng Phấn",
+                species: "Hoa Hồng",
+                occasions: ["Tình yêu", "Sinh nhật"],
+                price: 850000,
+                image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Sự hòa quyện ngọt ngào giữa hồng kem Đà Lạt, hồng Ohara thơm ngát và lá bạc Eucalyptus.",
+                meaning: "Tượng trưng cho tình yêu thuần khiết, sự ngưỡng mộ dịu dàng và lòng biết ơn sâu sắc dành cho người thương.",
+                origin: "Tuyển chọn từ trang trại hoa công nghệ cao Đà Lạt, thu hoạch vào sáng sớm để giữ nguyên lớp sương và hương thơm tự nhiên.",
+                care: "Cắt vát gốc 45 độ, cắm trong nước mát có pha dưỡng chất, tránh ánh nắng trực tiếp và thay nước mỗi ngày."
+            },
+            {
+                id: 2,
+                name: "Ánh Dương Rực Rỡ",
+                species: "Hoa Hướng Dương",
+                occasions: ["Khai trương", "Sinh nhật"],
+                price: 720000,
+                image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Những đóa hướng dương vàng tươi kết hợp cùng cúc tana trắng tạo nên nguồn năng lượng tích cực.",
+                meaning: "Biểu tượng của niềm tin, sự kiên định luôn hướng về phía mặt trời và lời chúc thành công rực rỡ trên chặng đường mới.",
+                origin: "Giống hướng dương lùn cánh kép nhập hạt từ Nhật Bản, trồng tại cao nguyên Lâm Đồng cho sắc vàng rực rỡ và bền màu.",
+                care: "Hướng dương hút nước rất mạnh, cần đổ nước ngập khoảng 1/2 thân cành và thay nước sạch hàng ngày."
+            },
+            {
+                id: 3,
+                name: "Bạch Ngọc Lan Hồ Điệp",
+                species: "Hoa Lan Hồ Điệp",
+                occasions: ["Khai trương", "Trang trí"],
+                price: 1650000,
+                image: "https://images.unsplash.com/photo-1566908829550-e6551b00979b?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Chậu lan hồ điệp trắng tinh khôi 5 cành uốn lượn nghệ thuật trong chậu gốm men sứ cao cấp.",
+                meaning: "Mang vẻ đẹp vương giả, tượng trưng cho sự thịnh vượng, sung túc, khởi đầu hanh thông và khí chất thanh cao.",
+                origin: "Lan hồ điệp giống Đài Loan được nuôi dưỡng trong nhà kính tiêu chuẩn, mỗi cành có từ 8–10 bông nở đều.",
+                care: "Tưới ẩm nhẹ vào phần rễ rêu 3–4 ngày/lần, tránh phun nước trực tiếp lên cánh hoa, giữ ở nhiệt độ phòng 20–26°C."
+            },
+            {
+                id: 4,
+                name: "Nắng Mai Amsterdam",
+                species: "Hoa Tulip",
+                occasions: ["Tình yêu", "Sinh nhật", "Trang trí"],
+                price: 1150000,
+                image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Bó 15 bông Tulip hồng pastel nhập khẩu Hà Lan mang vẻ đẹp tối giản, sang trọng phong cách Châu Âu.",
+                meaning: "Hoa Tulip hồng đại diện cho hạnh phúc trọn vẹn, sự quan tâm chân thành và lời chúc bình an.",
+                origin: "Nhập khẩu trực tiếp bằng đường hàng không từ vùng trồng hoa nổi tiếng Keukenhof, Hà Lan.",
+                care: "Tulip ưa lạnh, bạn nên dùng nước thật mát (có thể thả 1-2 viên đá nhỏ vào bình) và mực nước chỉ cao khoảng 5cm."
+            },
+            {
+                id: 5,
+                name: "Mây Trời Đà Lạt",
+                species: "Hoa Cẩm Tú Cầu",
+                occasions: ["Sinh nhật", "Trang trí", "Tình yêu"],
+                price: 680000,
+                image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Những đóa cẩm tú cầu xanh dịu mắt phối cùng phi yến trắng và lá khuynh diệp bồng bềnh như đám mây.",
+                meaning: "Thể hiện lòng biết ơn chân thành, sự thấu hiểu sâu sắc và cảm xúc bình yên mỗi khi ở bên nhau.",
+                origin: "Trồng tự nhiên dưới tán thông tại Đà Lạt, màu xanh tự nhiên thay đổi nhẹ theo độ pH của đất.",
+                care: "Cẩm tú cầu hút nước qua cả cánh hoa; bạn có thể phun sương nhẹ lên mặt hoa mỗi ngày để giữ hoa căng mọng."
+            },
+            {
+                id: 6,
+                name: "Thanh Âm Sen Hạ",
+                species: "Hoa Sen",
+                occasions: ["Trang trí", "Khai trương"],
+                price: 590000,
+                image: "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Bình sen hồng Bách Diệp kết hợp đài sen và lá sen non mang đậm nét thiền vị và truyền thống Việt.",
+                meaning: "Biểu tượng của sự thanh tịnh, thuần khiết, nghị lực vươn lên và mang lại năng lượng an lành cho không gian sống.",
+                origin: "Sen Bách Diệp Hồ Tây (Hà Nội) nổi tiếng với hàng trăm lớp cánh xếp dày và hương thơm thanh tao.",
+                care: "Dùng nước sạch ngập 2/3 thân sen, tránh để gần quạt gió mạnh để cánh sen không bị khô mép."
+            }
+        ];
+
+        // 2. Dữ liệu Từ điển ý nghĩa các loài hoa
+        const meaningsData = [
+            {
+                name: "Hoa Hồng Phấn (Pink Rose)",
+                tag: "Sự dịu dàng & Biết ơn",
+                desc: "Không nồng cháy như hồng đỏ, hồng phấn mang thông điệp của tình yêu chớm nở, sự ngọt ngào, nữ tính và lời cảm ơn tinh tế.",
+                color: "bg-blush-100 text-blush-600"
+            },
+            {
+                name: "Hoa Hướng Dương (Sunflower)",
+                tag: "Niềm tin & Khát vọng",
+                desc: "Luôn hướng về phía mặt trời, hướng dương tượng trưng cho ý chí kiên cường, niềm lạc quan và lời chúc thành công rực rỡ.",
+                color: "bg-amber-100 text-amber-700"
+            },
+            {
+                name: "Hoa Lan Hồ Điệp (Phalaenopsis)",
+                tag: "Phú quý & Thanh cao",
+                desc: "Loài hoa nữ hoàng tượng trưng cho sự sang trọng, sung túc, may mắn và tình cảm bền chặt theo năm tháng.",
+                color: "bg-sage-100 text-sage-700"
+            },
+            {
+                name: "Hoa Tulip (Uất Kim Hương)",
+                tag: "Hạnh phúc trọn vẹn",
+                desc: "Đại diện cho vẻ đẹp thanh lịch, tình yêu hoàn hảo và sự khởi đầu mới đầy tươi sáng vào mùa xuân.",
+                color: "bg-blush-100 text-blush-600"
+            },
+            {
+                name: "Hoa Cẩm Tú Cầu (Hydrangea)",
+                tag: "Lòng chân thành",
+                desc: "Những cánh hoa nhỏ kết thành cầu tròn đầy đặn biểu trưng cho sự gắn kết, lòng biết ơn và lời xin lỗi chân thành.",
+                color: "bg-sky-100 text-sky-700"
+            },
+            {
+                name: "Hoa Sen (Lotus)",
+                tag: "Thuần khiết & Bình an",
+                desc: "Quốc hoa mang vẻ đẹp thanh tao, tượng trưng cho tâm hồn trong sáng, sự an nhiên tự tại và cốt cách cao quý.",
+                color: "bg-sage-100 text-sage-700"
+            }
+        ];
+
+        // Trạng thái bộ lọc & Giỏ hàng
+        let currentOccasion = 'all';
+        let currentSpecies = 'all';
+        let cart = [];
+
+        // Định dạng tiền tệ VNĐ
+        function formatCurrency(amount) {
+            return amount.toLocaleString('vi-VN') + '₫';
+        }
+
+        // Hiển thị thông báo Toast mượt mà
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-sage-900 text-cream-50' : 'bg-blush-600 text-white';
+            toast.className = `${bgColor} px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 shrink-0 text-blush-300"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Render danh sách hoa theo bộ lọc
+        function renderFlowers() {
+            const grid = document.getElementById('flower-grid');
+            const emptyMsg = document.getElementById('empty-filter-msg');
+
+            const filtered = flowersData.filter(flower => {
+                const matchOccasion = currentOccasion === 'all' || flower.occasions.includes(currentOccasion);
+                const matchSpecies = currentSpecies === 'all' || flower.species === currentSpecies;
+                return matchOccasion && matchSpecies;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            grid.innerHTML = filtered.map(flower => `
+                <article class="group bg-white rounded-3xl overflow-hidden border border-sage-200/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/4] overflow-hidden bg-cream-100">
+                        <img 
+                            src="${flower.image}" 
+                            alt="${flower.name}"
+                            onerror="this.src='https://placehold.co/600x600/F7DCDC/4F664F?text=${encodeURIComponent(flower.species)}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-xs font-semibold text-sage-800 shadow-xs">
+                                ${flower.species}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                ${flower.occasions.map(occ => `<span class="text-[11px] font-medium text-blush-600 bg-blush-100/70 px-2.5 py-0.5 rounded-full">${occ}</span>`).join('')}
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900 group-hover:text-blush-600 transition-colors">
+                                ${flower.name}
+                            </h3>
+                            <p class="text-sm text-sage-600 mt-2 line-clamp-2 leading-relaxed">
+                                ${flower.shortDesc}
+                            </p>
+                        </div>
+
+                        <div class="pt-5 mt-5 border-t border-sage-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-sage-500 block">Giá tham khảo</span>
+                                <span class="font-serif text-xl font-bold text-sage-900">${formatCurrency(flower.price)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openDetailModal(${flower.id})" class="px-3.5 py-2.5 rounded-full bg-cream-100 hover:bg-sage-100 text-sage-800 text-xs font-semibold transition-colors">
+                                    Chi tiết
+                                </button>
+                                <button onclick="addToCart(${flower.id})" class="p-2.5 rounded-full bg-sage-700 hover:bg-blush-600 text-white transition-colors shadow-xs" title="Thêm vào giỏ hàng">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Xử lý sự kiện nút lọc Dịp tặng
+        document.querySelectorAll('.occasion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.occasion-btn').forEach(b => {
+                    b.className = 'occasion-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-sage-700 hover:bg-blush-100 border border-sage-200';
+                });
+                btn.className = 'occasion-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-sage-700 text-cream-50 shadow-sm';
+                currentOccasion = btn.dataset.occasion;
+                renderFlowers();
+            });
+        });
+
+        // Xử lý sự kiện nút lọc Loài hoa
+        document.querySelectorAll('.species-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.species-btn').forEach(b => {
+                    b.className = 'species-btn px-3 py-1 rounded-full bg-white/80 hover:bg-blush-100 text-sage-700 border border-sage-200/70';
+                });
+                btn.className = 'species-btn px-3 py-1 rounded-full bg-blush-200/70 text-sage-900 font-semibold';
+                currentSpecies = btn.dataset.species;
+                renderFlowers();
+            });
+        });
+
+        function resetFilters() {
+            currentOccasion = 'all';
+            currentSpecies = 'all';
+            document.querySelector('.occasion-btn[data-occasion="all"]').click();
+            document.querySelector('.species-btn[data-species="all"]').click();
+        }
+
+        // Mở Modal Chi tiết hoa
+        function openDetailModal(id) {
+            const flower = flowersData.find(f => f.id === id);
+            if (!flower) return;
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="bg-cream-100 aspect-square md:aspect-auto">
+                        <img 
+                            src="${flower.image}" 
+                            alt="${flower.name}"
+                            onerror="this.src='https://placehold.co/600x700/F7DCDC/4F664F?text=${encodeURIComponent(flower.species)}'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-blush-600 text-xs font-semibold mb-2">
+                                ${flower.species}
+                            </span>
+                            <h3 class="font-serif text-3xl font-bold text-sage-900">${flower.name}</h3>
+                            <p class="font-serif text-2xl font-bold text-blush-600 mt-1">${formatCurrency(flower.price)}</p>
+                            <p class="text-sm text-sage-600 mt-3 leading-relaxed">${flower.shortDesc}</p>
+
+                            <div class="space-y-3.5 mt-5 pt-5 border-t border-sage-100 text-sm">
+                                <div>
+                                    <h4 class="font-semibold text-sage-900 flex items-center gap-1.5">
+                                        <i data-lucide="heart" class="w-4 h-4 text-blush-500"></i> Ý nghĩa biểu tượng
+                                    </h4>
+                                    <p class="text-sage-600 mt-1 leading-relaxed">${flower.meaning}</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sage-900 flex items-center gap-1.5">
+                                        <i data-lucide="sprout" class="w-4 h-4 text-sage-600"></i> Nguồn gốc tuyển chọn
+                                    </h4>
+                                    <p class="text-sage-600 mt-1 leading-relaxed">${flower.origin}</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sage-900 flex items-center gap-1.5">
+                                        <i data-lucide="droplets" class="w-4 h-4 text-sky-600"></i> Cách chăm sóc tươi lâu
+                                    </h4>
+                                    <p class="text-sage-600 mt-1 leading-relaxed">${flower.care}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button onclick="addToCart(${flower.id}); closeDetailModal();" class="w-full py-3.5 rounded-full bg-sage-700 hover:bg-sage-900 text-white font-medium text-sm transition-colors shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>Thêm bó hoa vào giỏ hàng</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Render danh sách Ý nghĩa các loài hoa
+        function renderMeanings(list) {
+            const grid = document.getElementById('meaning-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-sage-500 py-8">Không tìm thấy loài hoa phù hợp với từ khóa của bạn.</p>`;
+                return;
+            }
+            grid.innerHTML = list.map(item => `
+                <div class="bg-white p-6 rounded-3xl border border-sage-200/70 shadow-xs hover:shadow-md transition-all">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${item.color} mb-3">
+                        ${item.tag}
+                    </span>
+                    <h3 class="font-serif text-2xl font-bold text-sage-900 mb-2">${item.name}</h3>
+                    <p class="text-sm text-sage-600 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterMeanings(keyword) {
+            const q = keyword.toLowerCase().trim();
+            const filtered = meaningsData.filter(m => 
+                m.name.toLowerCase().includes(q) || 
+                m.tag.toLowerCase().includes(q) || 
+                m.desc.toLowerCase().includes(q)
+            );
+            renderMeanings(filtered);
+        }
+
+        // Quản lý Giỏ hàng
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(id) {
+            const flower = flowersData.find(f => f.id === id);
+            if (!flower) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...flower, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Đã thêm "${flower.name}" vào giỏ hoa`);
+        }
+
+        function updateItemQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = formatCurrency(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-sage-100 text-sage-500 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-serif text-xl font-bold text-sage-900">Giỏ hoa đang trống</p>
+                        <p class="text-sm text-sage-500 mt-1 max-w-xs">Hãy khám phá bộ sưu tập và chọn những đóa hoa tươi thắm nhất nhé.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-2xl border border-sage-200/70 shadow-2xs">
+                    <img 
+                        src="${item.image}" 
+                        alt="${item.name}"
+                        onerror="this.src='https://placehold.co/150x150/F7DCDC/4F664F?text=Hoa'"
+                        class="w-16 h-16 rounded-xl object-cover shrink-0"
+                    >
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-serif font-bold text-base text-sage-900 truncate">${item.name}</h4>
+                        <p class="text-xs text-blush-600 font-semibold mt-0.5">${formatCurrency(item.price)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateItemQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-cream-100 hover:bg-sage-200 text-sage-800 flex items-center justify-center text-xs font-bold">-</button>
+                            <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-cream-100 hover:bg-sage-200 text-sage-800 flex items-center justify-center text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <button onclick="updateItemQty(${item.id}, -${item.qty})" class="p-1.5 text-sage-400 hover:text-blush-600 transition-colors" title="Xóa">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Gửi đơn đặt hàng từ Giỏ hàng
+        function submitCartOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('checkout-name').value;
+            cart = [];
+            updateCartUI();
+            e.target.reset();
+            toggleCart(false);
+            showToast(`Cảm ơn ${name}! L'Aurore đã nhận đơn và sẽ liên hệ xác nhận trong 10 phút.`);
+        }
+
+        // Gửi form thiết kế hoa riêng
+        function handleCustomOrder(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Đã gửi yêu cầu thiết kế hoa! Nghệ nhân của L'Aurore sẽ liên hệ sớm nhất.");
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Đóng modal khi bấm phím Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetailModal();
+                toggleCart(false);
+            }
+        });
+
+        // Khởi tạo trang
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFlowers();
+            renderMeanings(meaningsData);
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
